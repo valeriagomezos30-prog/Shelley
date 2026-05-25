@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Del Toro & Shelley: El Eco de Frankenstein</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Antique, Typewriter, and Hand-written Aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Special+Elite&family=La+Belle+Aurore&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        gothic: ['"Cinzel Decorative"', 'serif'],
+                        typewriter: ['"Special Elite"', 'monospace'],
+                        handwritten: ['"La Belle Aurore"', 'cursive'],
+                        serifClassic: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        diaryDark: '#2b221a', /* Café cuero oscuro */
+                        diaryPaper: '#d7c4a3', /* Papel antiguo amarillento */
+                        diaryPaperLight: '#e4d5b7', /* Papel antiguo iluminado */
+                        gothicRed: '#8b1e1e',
+                        gothicGreen: '#2d4a34',
+                        inkBlack: '#1a130e', /* Tinta vieja sepia/negra */
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar matching the antique diary aesthetic */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2b221a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5c4033;
+            border-radius: 4px;
+            border: 2px solid #2b221a;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b1e1e;
+        }
+
+        /* Textured paper effect overlays - Antique Diary Style */
+        .diary-texture {
+            background-color: #d7c4a3;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.15) 100%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+            box-shadow: inset 0 0 100px rgba(43, 34, 26, 0.35);
+        }
+
+        /* Burned / Aged border simulation */
+        .aged-border {
+            border: 2px solid #5c4a3c;
+            box-shadow: inset 0 0 20px rgba(43,34,26,0.5), 0 4px 15px rgba(0,0,0,0.15);
+            position: relative;
+        }
+        .aged-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(139,30,30,0.15);
+            pointer-events: none;
+            margin: 4px;
+        }
+
+        /* Custom Keyframe Animations for Fluid Transitions */
+        @keyframes mistFloat {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.15; }
+            50% { transform: translate(3%, -2%) scale(1.1); opacity: 0.25; }
+            100% { transform: translate(0, 0) scale(1); opacity: 0.15; }
+        }
+        .mist-layer {
+            animation: mistFloat 25s ease-in-out infinite;
+        }
+
+        /* Smooth transition class */
+        .section-transition {
+            transition: opacity 0.8s ease-in-out, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .burton-stroke {
+            stroke-dasharray: 4, 4;
+        }
+
+        /* Galvanic Spark Effect */
+        @keyframes sparkFlash {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; filter: drop-shadow(0 0 10px #8b1e1e); }
+        }
+        .spark-active {
+            animation: sparkFlash 0.15s ease-in-out infinite;
+        }
+
+        /* Tape effect for Pinterest pins */
+        .pin-tape {
+            background: rgba(184, 153, 117, 0.45);
+            backdrop-filter: blur(1px);
+            transform: rotate(-2deg);
+            box-shadow: 0px 2px 4px rgba(0,0,0,0.15);
+            border-left: 1px dashed rgba(255,255,255,0.2);
+            border-right: 1px dashed rgba(255,255,255,0.2);
+        }
+
+        /* Simulated ink stains on paper */
+        .ink-stain {
+            background-image: radial-gradient(circle at center, rgba(26,19,14,0.45) 0%, transparent 70%);
+            filter: blur(5px);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-[#1f1813] text-inkBlack font-serifClassic overflow-x-hidden relative h-screen w-screen selection:bg-gothicRed selection:text-white">
+
+    <!-- Ambient Sound System (Immersive Gothic Whispers Loop) -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="sound-toggle" onclick="toggleAudio()" class="w-12 h-12 rounded-full bg-[#3d2e24] border border-gothicRed/50 flex items-center justify-center text-gothicRed hover:text-[#d7c4a3] hover:border-gothicRed transition-all shadow-lg shadow-black/60">
+            <i id="sound-icon" class="fa-solid fa-volume-xmark"></i>
+        </button>
+        <audio id="gothic-ambient" loop src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav"></audio> 
+    </div>
+
+    <!-- The persistent background elements that shift dynamically without cuts when clicking buttons -->
+    <div id="dynamic-bg" class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#2b221a]">
+        <!-- Old paper sepia texture base -->
+        <div class="absolute inset-0 opacity-40 diary-texture"></div>
+
+        <!-- Dynamic Mist Layer 1 (Warm Sepia Smoke) -->
+        <div id="mist-1" class="absolute inset-0 bg-repeat opacity-30 mist-layer transition-all duration-[1500ms] cubic-bezier(0.25, 1, 0.5, 1)" style="background-image: radial-gradient(ellipse at center, rgba(92,64,51,0.4) 0%, transparent 75%);"></div>
+        <!-- Dynamic Mist Layer 2 (Deep Charcoal Mist) -->
+        <div id="mist-2" class="absolute inset-[-10%] opacity-20 mist-layer transition-all duration-[2000ms] cubic-bezier(0.25, 1, 0.5, 1) delay-75" style="background-image: radial-gradient(ellipse at 80% 20%, rgba(26,19,14,0.5) 0%, transparent 70%);"></div>
+        
+        <!-- Gothic Forest Silhouette at the bottom (moves left/right on transition) with sepia filter -->
+        <div id="bg-silhouettes" class="absolute bottom-0 left-[-20%] right-[-20%] h-96 opacity-25 mix-blend-multiply transition-transform duration-[1800ms] cubic-bezier(0.25, 1, 0.5, 1) flex items-end">
+            <!-- SVG Silhouette Forest with Spindly, Burtonesque Trees -->
+            <svg class="w-full h-80 fill-[#2b221a]" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path d="M0,320 L0,220 C50,230 100,280 150,250 C200,220 250,180 300,210 C350,240 400,290 450,280 C500,270 550,200 600,220 C650,240 700,280 750,270 C800,260 850,210 900,230 C950,250 1000,290 1050,260 C1100,230 1150,180 1200,200 C1250,220 1300,270 1350,250 C1400,230 1420,280 1440,290 L1440,320 Z"></path>
+                <path d="M120,240 Q130,120 110,50 Q115,45 120,50 Q135,130 130,245 Z" fill="#1f1813"></path>
+                <path d="M110,120 Q80,110 60,90 Q80,105 110,115 Z" fill="#1f1813"></path>
+                <path d="M115,80 Q140,70 160,50 Q135,70 115,75 Z" fill="#1f1813"></path>
+                
+                <!-- Spire Gothic Tower -->
+                <path d="M380,250 L390,90 L395,90 L395,70 L398,70 L400,30 L402,70 L405,70 L405,90 L410,90 L420,250 Z" fill="#1a130e"></path>
+                <path d="M390,90 Q370,110 360,130 L440,130 Q430,110 410,90 Z" fill="#100a07"></path>
+
+                <path d="M600,220 Q580,100 610,30 Q605,25 600,30 Q570,110 590,220 Z" fill="#1f1813"></path>
+                <path d="M590,140 Q540,120 520,100 Q550,115 590,135 Z" fill="#1f1813"></path>
+                <path d="M1100,230 Q1120,110 1090,20 Q1095,15 1100,20 Q1130,120 1110,235 Z" fill="#1f1813"></path>
+            </svg>
+        </div>
+
+        <!-- Simulated Ink Spills across the diary -->
+        <div class="absolute top-[20%] left-[10%] w-32 h-32 ink-stain"></div>
+        <div class="absolute bottom-[15%] right-[15%] w-48 h-48 ink-stain"></div>
+
+        <!-- Hand-drawn Grid/Lines simulating a notebook paper layout -->
+        <div class="absolute inset-0 opacity-[0.07] transition-transform duration-[2000ms] cubic-bezier(0.25, 1, 0.5, 1)" style="background-image: linear-gradient(#1a130e 1px, transparent 1px); background-size: 100% 24px;"></div>
+    </div>
+
+    <!-- MAIN TRANSITION MASK (Galvanic Flash overlay on activation) -->
+    <div id="galvanic-flash" class="fixed inset-0 bg-[#e4d5b7] opacity-0 pointer-events-none z-50 transition-opacity duration-300"></div>
+
+    <div class="relative z-10 w-full min-h-screen flex flex-col justify-between overflow-y-auto">
+        
+        <!-- HEADER / NAVIGATION MENU (Styled as notebook binding header) -->
+        <header class="w-full py-5 px-6 md:px-12 border-b border-diaryDark/20 bg-diaryPaper/85 backdrop-blur-md sticky top-0 z-40 shadow-sm">
+            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-4">
+                <div class="flex items-center space-x-4 cursor-pointer" onclick="navigateTo('home')">
+                    <span class="text-3xl text-gothicRed font-gothic animate-pulse">❦</span>
+                    <h1 class="font-gothic text-lg md:text-2xl tracking-widest text-inkBlack text-center lg:text-left">
+                        EL DIARIO DE FRANKENSTEIN <span class="text-xs md:text-sm block text-gothicRed/80 font-typewriter">GUILLERMO DEL TORO & MARY SHELLEY</span>
+                    </h1>
+                </div>
+                <!-- Interactive Gothic Control Panel (Antique styled buttons) -->
+                <nav class="flex flex-wrap justify-center gap-2 md:gap-3 font-typewriter text-[11px] md:text-xs">
+                    <button onclick="navigateTo('home')" class="nav-btn px-3 py-2 border border-diaryDark/40 hover:border-gothicRed bg-diaryPaperLight hover:bg-gothicRed/10 text-inkBlack transition-all rounded shadow-sm">
+                        <i class="fa-solid fa-feather-pointed mr-1.5 text-gothicRed"></i>Inicio
+                    </button>
+                    <button onclick="navigateTo('analisis')" class="nav-btn px-3 py-2 border border-diaryDark/40 hover:border-gothicRed bg-diaryPaperLight hover:bg-gothicRed/10 text-inkBlack transition-all rounded shadow-sm">
+                        <i class="fa-solid fa-scroll mr-1.5 text-gothicRed"></i>Análisis Filosófico
+                    </button>
+                    <button onclick="navigateTo('personajes')" class="nav-btn px-3 py-2 border border-diaryDark/40 hover:border-gothicRed bg-diaryPaperLight hover:bg-gothicRed/10 text-inkBlack transition-all rounded shadow-sm">
+                        <i class="fa-solid fa-scissors mr-1.5 text-gothicRed"></i>Anatomía Desollada
+                    </button>
+                    <button onclick="navigateTo('resumen')" class="nav-btn px-3 py-2 border border-diaryDark/40 hover:border-gothicRed bg-diaryPaperLight hover:bg-gothicRed/10 text-inkBlack transition-all rounded shadow-sm">
+                        <i class="fa-solid fa-vial mr-1.5 text-gothicRed"></i>Crónica Burton
+                    </button>
+                    <button onclick="navigateTo('galeria')" class="nav-btn px-3 py-2 border border-diaryDark/40 hover:border-gothicRed bg-diaryPaperLight hover:bg-gothicRed/10 text-inkBlack transition-all rounded shadow-sm">
+                        <i class="fa-brands fa-pinterest mr-1.5 text-gothicRed"></i>Pinterest Gótico
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Content wrappers with seamless transition effects -->
+        <main class="flex-grow w-full max-w-7xl mx-auto px-4 md:px-8 py-6 relative">
+            
+            <!-- SECTION 0: HOME / PORTADA -->
+            <section id="page-home" class="section-transition min-h-[75vh] flex flex-col justify-center items-center py-6">
+                
+                <!-- GALVANIC CONNECTION INTERACTIVE PANEL USING DIRECT IMAGE: image_0c4c62.png -->
+                <div class="w-full max-w-4xl mb-8 bg-[#e8dbbf]/95 rounded-xl aged-border p-6 text-center diary-texture relative overflow-hidden">
+                    <div class="absolute top-3 left-3 bg-gothicRed/15 border border-gothicRed/40 text-[10px] font-typewriter px-2 py-0.5 rounded text-gothicRed animate-pulse">
+                        MANUSCRITO GALVÁNICO - INTERACTIVO
+                    </div>
+                    
+                    <h3 class="font-gothic text-lg md:text-xl text-gothicRed mb-2 tracking-widest uppercase">Pacto de Creación: El Milagro del Guante Rojo</h3>
+                    <p class="font-serifClassic text-sm text-diaryDark/80 max-w-xl mx-auto mb-6">
+                        Pasa el cursor o presiona la pintura de creación para canalizar la chispa vital directamente del manuscrito fúnebre.
+                    </p>
+
+                    <!-- Interactive Connection Canvas using image_0c4c62.png -->
+                    <div id="connection-field" class="relative max-w-lg mx-auto rounded-xl aged-border overflow-hidden cursor-crosshair group transition-transform duration-300 hover:scale-[1.01]">
+                        <!-- Direct Image Embedded -->
+                        <img src="image_0c4c62.png" alt="Pacto de Creación" class="w-full h-auto object-cover max-h-96">
+                        
+                        <!-- Overlay Spark Element that flashes on click or hover -->
+                        <div class="absolute inset-0 bg-gothicRed/10 opacity-0 group-hover:opacity-40 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-3xl animate-ping"><i class="fa-solid fa-bolt"></i></div>
+                        </div>
+
+                        <!-- Spark path -->
+                        <svg id="lightning-svg" class="absolute inset-0 w-full h-full pointer-events-none hidden">
+                            <path id="lightning-path" d="M 120,180 L 150,150 L 190,190 L 220,140 L 300,200" stroke="#ffebb3" stroke-width="3.5" fill="none" class="spark-active"></path>
+                        </svg>
+                    </div>
+
+                    <!-- Connection Trigger -->
+                    <button id="spark-trigger" onclick="triggerGalvanism()" class="mt-6 px-6 py-2.5 bg-gothicRed hover:bg-red-950 text-white font-typewriter text-xs rounded tracking-widest transition-all shadow-md shadow-gothicRed/20">
+                        <i class="fa-solid fa-bolt mr-2"></i>INOCULAR CHISPA VITAL
+                    </button>
+                </div>
+
+                <!-- HERO INTRODUCTORY SLATE -->
+                <div class="max-w-4xl bg-[#e3d3b4]/90 p-8 md:p-12 rounded-xl aged-border diary-texture text-center">
+                    <span class="text-gothicRed text-xs tracking-widest block mb-4 font-typewriter uppercase">«Sólo los Monstruos Juegan a Ser Dios»</span>
+                    <h2 class="font-gothic text-3xl md:text-5xl text-inkBlack mb-6 tracking-wider leading-tight">
+                        La Poética <br class="hidden md:inline">del Retazo y la Costura
+                    </h2>
+                    <p class="font-serifClassic text-base md:text-lg text-inkBlack/80 max-w-2xl mx-auto leading-relaxed mb-6">
+                        Adéntrate en una exégesis exhaustiva que confronta el horror existencial de la inmortal novela de <strong class="text-gothicRed">Mary Shelley (1818)</strong> con la sombría devoción visual de la adaptación fílmica de <strong class="text-gothicRed">Guillermo del Toro</strong>. Un tapiz de carne maldita, hilos de sangre y deidad rota.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="navigateTo('analisis')" class="px-5 py-2.5 font-typewriter text-xs border-2 border-gothicRed hover:bg-gothicRed/10 text-inkBlack transition-all rounded shadow-md">
+                            Iniciar Examen Literario
+                        </button>
+                        <button onclick="navigateTo('personajes')" class="px-5 py-2.5 font-typewriter text-xs border border-diaryDark/40 hover:border-gothicRed bg-diaryPaperLight/60 transition-all rounded">
+                            Inspeccionar Personajes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hand-written romantic side-note -->
+                <div class="mt-6 font-handwritten text-2xl text-gothicRed/90 transform -rotate-1 select-none">
+                    "Mis extremidades son de barro, pero mis anhelos pertenecen a las estrellas." — La Criatura.
+                </div>
+            </section>
+
+            <!-- SECTION 1: LITERARY & CINEMATIC ANALYSIS -->
+            <section id="page-analisis" class="section-transition hidden opacity-0 translate-y-10 py-2">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left Sidebar (Gothic Index) -->
+                    <div class="lg:col-span-4 bg-[#decfae] p-5 rounded-lg aged-border h-fit">
+                        <h3 class="font-gothic text-lg text-gothicRed mb-4 border-b border-diaryDark/20 pb-2">DIARIO DE DISECCIÓN</h3>
+                        <ul class="space-y-4 font-typewriter text-[11px] text-inkBlack/80">
+                            <li class="cursor-pointer hover:text-gothicRed transition-colors flex items-center gap-2" onclick="scrollToAnalysis('tematica')">
+                                <span class="text-gothicRed">I.</span> El Dios Abandonado y el Monstruo Infantil
+                            </li>
+                            <li class="cursor-pointer hover:text-gothicRed transition-colors flex items-center gap-2" onclick="scrollToAnalysis('goticismo')">
+                                <span class="text-gothicRed">II.</span> Goticismo de Mary Shelley vs. Fantasía Oscura de Del Toro
+                            </li>
+                            <li class="cursor-pointer hover:text-gothicRed transition-colors flex items-center gap-2" onclick="scrollToAnalysis('ciencia')">
+                                <span class="text-gothicRed">III.</span> El Altar de la Ciencia Absoluta
+                            </li>
+                        </ul>
+                        <div class="mt-6 border-t border-diaryDark/20 pt-4">
+                            <!-- Custom antique book sketch (SVG) -->
+                            <svg class="w-full h-24 stroke-gothicRed/40 fill-none" viewBox="0 0 100 50">
+                                <path d="M10,40 Q25,35 50,40 Q75,35 90,40 L90,10 Q75,5 50,10 Q25,5 10,10 Z"></path>
+                                <path d="M50,10 L50,40"></path>
+                                <path d="M15,15 Q25,12 45,15 M15,22 Q25,19 45,22"></path>
+                                <path d="M85,15 Q75,12 55,15 M85,22 Q75,19 55,22"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (The Analytical Text) -->
+                    <div class="lg:col-span-8 bg-[#e8dbbf]/90 p-6 md:p-8 rounded-lg aged-border diary-texture overflow-y-auto max-h-[65vh]">
+                        <div class="prose prose-invert max-w-none space-y-8 text-justify font-serifClassic text-base md:text-lg leading-relaxed text-inkBlack">
+                            
+                            <!-- Analysis Section 1 -->
+                            <div id="analisis-tematica" class="scroll-mt-24">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="font-typewriter text-gothicRed text-xs">SECCIÓN I</span>
+                                    <div class="flex-grow h-[1px] bg-diaryDark/20"></div>
+                                </div>
+                                <h4 class="font-gothic text-xl text-gothicRed mb-3">El Dios Abandonado y el Monstruo Infantil</h4>
+                                <p class="mb-4">
+                                    La esencia pura del <strong>Frankenstein</strong> original de Mary Shelley reside en el drama de la orfandad metafísica. No es una simple fábula científica sobre el castigo por jugar a ser Dios, sino un desgarrador clamor sobre las responsabilidades morales de la creación. La criatura nace pura, con una innata sed de afecto y asombro que Shelley describe con un romanticismo poético sublime. Sin embargo, es la repulsión de su propio hacedor, Víctor, lo que sella su trágico destino.
+                                </p>
+                                <p class="mb-4">
+                                    Aquí es donde la visión de <strong>Guillermo del Toro</strong> encaja a la perfección con el alma victoriana. Del Toro es el cineasta de los monstruos amados; para él, los marginados biológicos y espirituales son los verdaderos héroes trágicos, los seres puros arrastrados a la deformidad moral por un mundo dominado por la rigidez del fanatismo religioso y científico. Mientras Shelley enfoca el horror en la alienación existencial, Del Toro subraya la belleza doliente de la criatura, transformando la fría carne cosida en una obra de arte orgánica, un "santo de la imperfección".
+                                </p>
+                            </div>
+
+                            <!-- Analysis Section 2 -->
+                            <div id="analisis-goticismo" class="scroll-mt-24">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="font-typewriter text-gothicRed text-xs">SECCIÓN II</span>
+                                    <div class="flex-grow h-[1px] bg-diaryDark/20"></div>
+                                </div>
+                                <h4 class="font-gothic text-xl text-gothicRed mb-3">Goticismo de Mary Shelley vs. Fantasía Oscura de Del Toro</h4>
+                                <p class="mb-4">
+                                    Shelley fundó las bases de la ciencia ficción al incrustarla dentro de los bosques tenebrosos y las montañas heladas del gótico tradicional. Su narrativa está impregnada de tormentas eléctricas, castillos decrépitos y ruinas melancólicas que reflejan de manera fidedigna la atormentada psicología de los personajes.
+                                </p>
+                                <p class="mb-4">
+                                    Del Toro recoge este testigo visual y lo transforma con su característico diseño de producción. El laboratorio de Frankenstein no es una mera cámara estéril, sino una catedral de engranajes cobrizos, fluidos biológicos y penumbras donde el agua y la descomposición orgánica juegan un rol poético vital. Su película, rica en detalles victorianos de corte macabro, canaliza la noción de que el monstruo representa el asombro frente a lo sublime de la naturaleza indómita, mientras que los humanos que lo persiguen son los verdaderos artífices de lo grotesco.
+                                </p>
+                            </div>
+
+                            <!-- Analysis Section 3 -->
+                            <div id="analisis-ciencia" class="scroll-mt-24">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="font-typewriter text-gothicRed text-xs">SECCIÓN III</span>
+                                    <div class="flex-grow h-[1px] bg-diaryDark/20"></div>
+                                </div>
+                                <h4 class="font-gothic text-xl text-gothicRed mb-3">El Altar de la Ciencia Absoluta</h4>
+                                <p class="mb-4">
+                                    Tanto en la novela como en la adaptación de Del Toro, Víctor Frankenstein representa el intelecto desvinculado de la compasión. En el siglo XIX, Shelley advirtió sobre el auge de una ciencia fría surgida de la Revolución Industrial que amenazaba con deshumanizar la vida. Del Toro, operando en nuestro tiempo moderno, retrata la obsesión técnica de Víctor como una debilidad trágica, un hombre consumido por el terror a la muerte y la finitud de las cosas, incapaz de contemplar el dolor que causará su propia osadía.
+                                </p>
+                                <p class="font-handwritten text-2xl text-gothicRed text-right mt-6">
+                                    "¿Acaso no tengo derecho a reclamar amor por el mero hecho de haber nacido?"
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: PEEL-AWAY STITCHED CHARACTER ANALYSIS (Using direct images image_0c4f45.png / image_0c4f6a.png) -->
+            <section id="page-personajes" class="section-transition hidden opacity-0 translate-y-10 py-2">
+                <div class="text-center mb-6">
+                    <h3 class="font-gothic text-2xl md:text-4xl text-inkBlack tracking-widest">TEJIDO DE ALMAS DESOLLADAS</h3>
+                    <p class="font-typewriter text-[10px] text-gothicRed mt-1 uppercase">HAZ CLIC EN CADA FICHA PARA REVELAR LA CARNE DEL PERSONAJE</p>
+                </div>
+
+                <!-- Grid of Interactive Peeled-Skin Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Card 1: La Criatura (Shows image_0c4f6a.png in portrait format under peel) -->
+                    <div class="relative bg-[#decfae] border border-diaryDark/40 rounded-xl overflow-hidden h-[460px] group shadow-xl">
+                        
+                        <!-- Inside Revealed Layer -->
+                        <div class="absolute inset-0 bg-[#e4d5b7] diary-texture p-5 flex flex-col justify-between z-0">
+                            <div class="h-44 w-full overflow-hidden rounded aged-border mb-3">
+                                <img src="image_0c4f6a.png" alt="La Criatura" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-gothic text-base text-gothicRed border-b border-gothicRed/20 pb-1">Retazo I: El Huérfano</h4>
+                                <p class="font-serifClassic text-xs text-inkBlack leading-relaxed text-justify mt-1.5">
+                                    En la novela, es un alma solitaria que evoca raíces mojadas. Del Toro subraya la belleza doliente del proscrito orgánico frente al creador.
+                                </p>
+                            </div>
+                            <span class="font-handwritten text-lg text-gothicRed">"Soy malo porque soy infeliz."</span>
+                        </div>
+
+                        <!-- Peeled Skin Outer flap cover (Slides up on hover/click) -->
+                        <div id="peel-1" class="absolute inset-0 bg-diaryPaper/95 p-5 flex flex-col items-center justify-between z-10 aged-border transition-all duration-700 transform origin-top translate-y-0 cursor-pointer group-hover:-translate-y-[85%]" onclick="togglePeel('peel-1')">
+                            <span class="font-typewriter text-[10px] text-gothicRed">GANCHOS: EN TENSIÓN</span>
+                            
+                            <div class="w-full h-48 flex justify-center py-2 relative">
+                                <img src="image_0c4f6a.png" class="w-auto h-full rounded grayscale group-hover:grayscale-0 transition-all" alt="Boceto">
+                            </div>
+
+                            <div class="text-center w-full">
+                                <h4 class="font-gothic text-lg text-inkBlack tracking-wide">La Criatura</h4>
+                                <div class="flex items-center justify-center gap-2 my-1">
+                                    <span class="h-[1px] w-6 bg-gothicRed"></span>
+                                    <p class="font-serifClassic text-xs text-gothicRed uppercase italic tracking-widest">Adán Desterrado</p>
+                                    <span class="h-[1px] w-6 bg-gothicRed"></span>
+                                </div>
+                                <span class="text-[10px] text-diaryDark/60 font-typewriter">RETRAER FIELTRE ❦</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Víctor Frankenstein (Using image_0c4f45.png detail) -->
+                    <div class="relative bg-[#decfae] border border-diaryDark/40 rounded-xl overflow-hidden h-[460px] group shadow-xl">
+                        
+                        <!-- Inside Revealed Layer -->
+                        <div class="absolute inset-0 bg-[#e4d5b7] diary-texture p-5 flex flex-col justify-between z-0">
+                            <div class="h-44 w-full overflow-hidden rounded aged-border mb-3">
+                                <img src="image_0c4f45.png" alt="Victor Frankenstein" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-gothic text-base text-gothicRed border-b border-gothicRed/20 pb-1">Retazo II: El Creador</h4>
+                                <p class="font-serifClassic text-xs text-inkBlack leading-relaxed text-justify mt-1.5">
+                                    Víctor Frankenstein es impulsado por una fobia existencial a la putrefacción y la tumba. Su pecado de soberbia es la cobardía.
+                                </p>
+                            </div>
+                            <span class="font-handwritten text-lg text-gothicRed">"¿Es la tumba el fin?"</span>
+                        </div>
+
+                        <!-- Peeled Skin Outer Cover -->
+                        <div id="peel-2" class="absolute inset-0 bg-diaryPaper/95 p-5 flex flex-col items-center justify-between z-10 aged-border transition-all duration-700 transform origin-top translate-y-0 cursor-pointer group-hover:-translate-y-[85%]" onclick="togglePeel('peel-2')">
+                            <span class="font-typewriter text-[10px] text-gothicRed">GANCHOS: EN TENSIÓN</span>
+                            
+                            <div class="w-full h-48 flex justify-center py-2">
+                                <img src="image_0c4f45.png" class="w-auto h-full rounded grayscale group-hover:grayscale-0 transition-all" alt="Boceto">
+                            </div>
+
+                            <div class="text-center w-full">
+                                <h4 class="font-gothic text-lg text-inkBlack tracking-wide">Víctor F.</h4>
+                                <div class="flex items-center justify-center gap-2 my-1">
+                                    <span class="h-[1px] w-6 bg-gothicRed"></span>
+                                    <p class="font-serifClassic text-xs text-gothicRed uppercase italic tracking-widest">Prometeo Roto</p>
+                                    <span class="h-[1px] w-6 bg-gothicRed"></span>
+                                </div>
+                                <span class="text-[10px] text-diaryDark/60 font-typewriter">RETRAER FIELTRE ❦</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Elizabeth Lavenza -->
+                    <div class="relative bg-[#decfae] border border-diaryDark/40 rounded-xl overflow-hidden h-[460px] group shadow-xl">
+                        
+                        <!-- Inside Revealed Layer -->
+                        <div class="absolute inset-0 bg-[#e4d5b7] diary-texture p-5 flex flex-col justify-between z-0">
+                            <div class="h-44 w-full overflow-hidden rounded aged-border mb-3">
+                                <img src="image_0c4f45.png" alt="Elizabeth" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-gothic text-base text-gothicRed border-b border-gothicRed/20 pb-1">Retazo III: Ángel Fúnebre</h4>
+                                <p class="font-serifClassic text-xs text-inkBlack leading-relaxed text-justify mt-1.5">
+                                    En la novela representa la luz pura arrastrada a la morgue por la obsesión de Víctor. Del Toro la esculpe con mayor tenacidad fúnebre.
+                                </p>
+                            </div>
+                            <span class="font-handwritten text-lg text-gothicRed">"La luz que Víctor desterró..."</span>
+                        </div>
+
+                        <!-- Peeled Skin Outer Cover -->
+                        <div id="peel-3" class="absolute inset-0 bg-diaryPaper/95 p-5 flex flex-col items-center justify-between z-10 aged-border transition-all duration-700 transform origin-top translate-y-0 cursor-pointer group-hover:-translate-y-[85%]" onclick="togglePeel('peel-3')">
+                            <span class="font-typewriter text-[10px] text-gothicRed">GANCHOS: EN TENSIÓN</span>
+                            
+                            <div class="w-full h-48 flex justify-center py-2">
+                                <img src="image_0c4c62.png" class="w-auto h-full rounded grayscale group-hover:grayscale-0 transition-all object-cover" alt="Boceto">
+                            </div>
+
+                            <div class="text-center w-full">
+                                <h4 class="font-gothic text-lg text-inkBlack tracking-wide">Elizabeth</h4>
+                                <div class="flex items-center justify-center gap-2 my-1">
+                                    <span class="h-[1px] w-6 bg-gothicRed"></span>
+                                    <p class="font-serifClassic text-xs text-gothicRed uppercase italic tracking-widest">Novia de Cenizas</p>
+                                    <span class="h-[1px] w-6 bg-gothicRed"></span>
+                                </div>
+                                <span class="text-[10px] text-diaryDark/60 font-typewriter">RETRAER FIELTRE ❦</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Robert Walton -->
+                    <div class="relative bg-[#decfae] border border-diaryDark/40 rounded-xl overflow-hidden h-[460px] group shadow-xl">
+                        
+                        <!-- Inside Revealed Layer -->
+                        <div class="absolute inset-0 bg-[#e4d5b7] diary-texture p-5 flex flex-col justify-between z-0">
+                            <div class="h-44 w-full overflow-hidden rounded aged-border mb-3">
+                                <img src="image_0c4f6a.png" alt="Walton" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-gothic text-base text-gothicRed border-b border-gothicRed/20 pb-1">Retazo IV: El Espejo Polar</h4>
+                                <p class="font-serifClassic text-xs text-inkBlack leading-relaxed text-justify mt-1.5">
+                                    El explorador sirve como el confesionario moral de Víctor en las frías estepas del Polo Norte.
+                                </p>
+                            </div>
+                            <span class="font-handwritten text-lg text-gothicRed">"El mar de hielo nos espera..."</span>
+                        </div>
+
+                        <!-- Peeled Skin Outer Cover -->
+                        <div id="peel-4" class="absolute inset-0 bg-diaryPaper/95 p-5 flex flex-col items-center justify-between z-10 aged-border transition-all duration-700 transform origin-top translate-y-0 cursor-pointer group-hover:-translate-y-[85%]" onclick="togglePeel('peel-4')">
+                            <span class="font-typewriter text-[10px] text-gothicRed">GANCHOS: EN TENSIÓN</span>
+                            
+                            <div class="w-full h-48 flex justify-center py-2">
+                                <img src="image_0c4f45.png" class="w-auto h-full rounded grayscale group-hover:grayscale-0 transition-all" alt="Boceto">
+                            </div>
+
+                            <div class="text-center w-full">
+                                <h4 class="font-gothic text-lg text-inkBlack tracking-wide">R. Walton</h4>
+                                <div class="flex items-center justify-center gap-2 my-1">
+                                    <span class="h-[1px] w-6 bg-gothicRed"></span>
+                                    <p class="font-serifClassic text-xs text-gothicRed uppercase italic tracking-widest">Vigía Polar</p>
+                                    <span class="h-[1px] w-6 bg-gothicRed"></span>
+                                </div>
+                                <span class="text-[10px] text-diaryDark/60 font-typewriter">RETRAER FIELTRE ❦</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 3: TIM BURTON-ESQUE MOVIE SUMMARY -->
+            <section id="page-resumen" class="section-transition hidden opacity-0 translate-y-10 py-2">
+                
+                <!-- Giant Puppeteer backdrop wrapper (Styled in Old Olive Diary Leather) -->
+                <div class="relative max-w-5xl mx-auto rounded-2xl p-6 md:p-8 overflow-hidden bg-gradient-to-b from-[#e3d3b4] to-[#decfae] border-2 border-gothicRed/30 shadow-2xl">
+                    
+                    <!-- Atmospheric Fog elements specific to image_0c4f6a.png -->
+                    <div class="absolute inset-0 pointer-events-none z-0">
+                        <div class="absolute top-10 left-10 w-96 h-96 bg-gothicRed/5 rounded-full filter blur-[120px] opacity-25"></div>
+                    </div>
+
+                    <div class="relative z-10 text-center mb-6">
+                        <h3 class="font-gothic text-2xl md:text-4xl text-inkBlack tracking-widest">CRÓNICA BAJO LA AGUJA Y EL HILO</h3>
+                        <p class="font-typewriter text-[10px] text-gothicRed mt-1 uppercase">UN RESUMEN EN 15 ESCENAS TRÁGICAS, ILUSTRADAS AL ESTILO DE TIM BURTON</p>
+                    </div>
+
+                    <!-- Slider Container with the Spindly Suspended Creature Aesthetic -->
+                    <div class="relative max-w-4xl mx-auto bg-diaryPaperLight/95 rounded-xl aged-border p-4 md:p-6 diary-texture z-10">
+                        <div id="slides-container" class="relative overflow-hidden w-full h-[400px] md:h-[480px]">
+                            <div id="slide-viewer" class="w-full h-full flex transition-transform duration-700 ease-out">
+                                <!-- Slides loaded by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Slide Controls & Indicator -->
+                        <div class="flex justify-between items-center mt-6 border-t border-diaryDark/20 pt-4 relative">
+                            <button onclick="prevSlide()" class="px-4 py-2 bg-diaryPaper hover:bg-gothicRed/10 border border-gothicRed/30 text-inkBlack rounded font-typewriter text-xs transition-all">
+                                <i class="fa-solid fa-arrow-left mr-1.5"></i>Atrás
+                            </button>
+                            <span id="slide-count" class="font-typewriter text-xs text-gothicRed font-bold">1 / 15</span>
+                            <button onclick="nextSlide()" class="px-4 py-2 bg-diaryPaper hover:bg-gothicRed/10 border border-gothicRed/30 text-inkBlack rounded font-typewriter text-xs transition-all">
+                                Siguiente<i class="fa-solid fa-arrow-right mr-1.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Giant Red Puppeteer Hands rising at the bottom of the section -->
+                    <div class="w-full h-16 flex justify-between px-10 items-end opacity-40 pointer-events-none mt-2 mix-blend-multiply">
+                        <svg viewBox="0 0 100 50" class="w-24 h-full stroke-gothicRed stroke-[1.5] fill-none">
+                            <path d="M 0,50 Q 20,40 25,10 Q 30,5 35,15 Q 40,5 45,18 Q 50,8 55,20 Q 60,12 65,30" stroke-linecap="round"></path>
+                        </svg>
+                        <svg viewBox="0 0 100 50" class="w-24 h-full stroke-gothicRed stroke-[1.5] fill-none transform scale-x-[-1]">
+                            <path d="M 0,50 Q 20,40 25,10 Q 30,5 35,15 Q 40,5 45,18 Q 50,8 55,20 Q 60,12 65,30" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 4: PINTEREST MOODBOARD (Using direct images image_0c4c62.png, image_0c4f45.png, image_0c4f6a.png) -->
+            <section id="page-galeria" class="section-transition hidden opacity-0 translate-y-10 py-2">
+                <div class="text-center mb-8">
+                    <h3 class="font-gothic text-2xl md:text-4xl text-inkBlack tracking-widest">GABINETE DE PINTEREST</h3>
+                    <p class="font-typewriter text-[10px] text-gothicRed mt-1 uppercase">ESTUDIOS ANATÓMICOS, RETAZOS DEL FILMA Y ANÁLISIS DE LOS PORTADAS ENVIADAS</p>
+                </div>
+
+                <!-- Masonry Pinterest Grid -->
+                <div class="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+                    
+                    <!-- Pin Item 1: Concept Art 1 (Direct image_0c4c62.png analysis) -->
+                    <div class="break-inside-avoid bg-diaryPaper/60 p-4 rounded-xl aged-border flex flex-col gap-3 group hover:scale-[1.03] transition-transform duration-300 relative">
+                        <!-- Red tape at the top -->
+                        <div class="pin-tape absolute top-[-8px] left-1/2 -translate-x-1/2 w-16 h-4 z-20"></div>
+                        <div class="w-full bg-[#1c140f] overflow-hidden rounded relative border border-diaryDark/20 shadow-sm">
+                            <img src="image_0c4c62.png" alt="Pacto de Creación" class="w-full h-auto object-cover">
+                        </div>
+                        <span class="font-typewriter text-[9px] text-gothicRed uppercase tracking-widest font-bold">Póster I: El Toque Galvánico</span>
+                        <p class="font-serifClassic text-xs text-inkBlack/80 text-justify">
+                            La transposición del fresco milenario a la morgue. El guante rojo resalta la soberbia del creador y el aislamiento de la criatura.
+                        </p>
+                    </div>
+
+                    <!-- Pin Item 2: Concept Art 2 (Direct image_0c4f45.png analysis) -->
+                    <div class="break-inside-avoid bg-diaryPaper/60 p-4 rounded-xl aged-border flex flex-col gap-3 group hover:scale-[1.03] transition-transform duration-300 relative">
+                        <div class="pin-tape absolute top-[-8px] left-1/2 -translate-x-1/2 w-16 h-4 z-20"></div>
+                        <div class="w-full bg-[#1c140f] overflow-hidden rounded relative border border-diaryDark/20 shadow-sm">
+                            <img src="image_0c4f45.png" alt="Sólo los Monstruos juegan a ser Dios" class="w-full h-auto object-cover">
+                        </div>
+                        <span class="font-typewriter text-[9px] text-gothicRed uppercase tracking-widest font-bold">Póster II: Sólo Monstruos</span>
+                        <p class="font-serifClassic text-xs text-inkBlack/80 text-justify">
+                            El rostro esculpido se desgarra con retractores quirúrgicos dorados para desvestir el alma de Elizabeth, Walton y Frankenstein.
+                        </p>
+                    </div>
+
+                    <!-- Pin Item 3: Concept Art 3 (Direct image_0c4f6a.png analysis) -->
+                    <div class="break-inside-avoid bg-diaryPaper/60 p-4 rounded-xl aged-border flex flex-col gap-3 group hover:scale-[1.03] transition-transform duration-300 relative">
+                        <div class="pin-tape absolute top-[-8px] left-1/2 -translate-x-1/2 w-16 h-4 z-20"></div>
+                        <div class="w-full bg-[#1c140f] overflow-hidden rounded relative border border-diaryDark/20 shadow-sm">
+                            <img src="image_0c4f6a.png" alt="Hilos del Destino" class="w-full h-auto object-cover">
+                        </div>
+                        <span class="font-typewriter text-[9px] text-gothicGreen uppercase tracking-widest font-bold">Póster III: Hilos de Seda Carmesí</span>
+                        <p class="font-serifClassic text-xs text-inkBlack/80 text-justify">
+                            El monstruo en posición fetal es manipulado por las agujas del destino de Víctor. Un asombroso manejo de luces verdes y rojas.
+                        </p>
+                    </div>
+
+                    <!-- Pin Item 4: Alchemical Diagram (SVG) -->
+                    <div class="break-inside-avoid bg-diaryPaper/60 p-4 rounded-xl aged-border flex flex-col gap-3 group hover:scale-[1.03] transition-transform duration-300 relative">
+                        <div class="pin-tape absolute top-[-8px] left-1/2 -translate-x-1/2 w-16 h-4 z-20"></div>
+                        <div class="h-44 w-full bg-[#e4d5b7]/55 overflow-hidden rounded relative flex items-center justify-center border border-gothicRed/20">
+                            <svg class="w-24 h-24 stroke-gothicRed/40 stroke-[1]" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" stroke-dasharray="2,2"></circle>
+                                <polygon points="50,15 80,75 20,75"></polygon>
+                                <circle cx="50" cy="45" r="8"></circle>
+                            </svg>
+                        </div>
+                        <span class="font-typewriter text-[9px] text-gothicRed uppercase tracking-widest font-bold">Muestra #12</span>
+                        <p class="font-serifClassic text-xs text-inkBlack/80 text-justify">Esquema alquímico sobre la canalización galvánica de los cuerpos inertes y el dolor reprimido.</p>
+                    </div>
+
+                    <!-- Pin Item 5: The Stitched Heart (SVG) -->
+                    <div class="break-inside-avoid bg-diaryPaper/60 p-4 rounded-xl aged-border flex flex-col gap-3 group hover:scale-[1.03] transition-transform duration-300 relative">
+                        <div class="pin-tape absolute top-[-8px] left-1/2 -translate-x-1/2 w-16 h-4 z-20"></div>
+                        <div class="h-56 w-full bg-[#e4d5b7]/55 overflow-hidden rounded relative flex items-center justify-center border border-gothicRed/20">
+                            <svg class="w-24 h-24 stroke-red-800/60 stroke-[1.2] fill-none" viewBox="0 0 100 100">
+                                <path d="M 50,30 C 35,10 10,25 10,50 C 10,75 50,90 50,90 C 50,90 90,75 90,50 C 90,25 65,10 50,30 Z" stroke-width="1.8"></path>
+                                <path d="M 50,30 Q 45,60 50,90" stroke="#1a130e" stroke-dasharray="2,2"></path>
+                            </svg>
+                        </div>
+                        <span class="font-typewriter text-[9px] text-gothicRed uppercase tracking-widest font-bold">Anatomía del Corazón</span>
+                        <p class="font-serifClassic text-xs text-inkBlack/80 text-justify">Un corazón remendado no late por instinto, sino por una mezcla desgarradora de venganza victoriana y nostalgia.</p>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER WITH RETRO TYPEWRITER INFO -->
+        <footer class="w-full py-5 border-t border-diaryDark/20 bg-diaryPaper text-center font-typewriter text-xs text-diaryDark/80 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>© 1818 - 2026 • Cuaderno de Mary Shelley y las ilustraciones de Guillermo del Toro.</p>
+                <div class="flex gap-4">
+                    <span class="text-gothicRed animate-pulse">❦</span>
+                    <span class="hover:text-gothicRed transition-colors cursor-pointer" onclick="navigateTo('home')">Regresar al Origen</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        /* State & Navigation Management
+           Handles active sections and shifts background elements smoothly to avoid cuts.
+        */
+        let currentSection = 'home';
+        let currentSlideIndex = 0;
+
+        // Shifting coordinates dynamically inside background to match section changes without page-reloads
+        const bgShiftCoords = {
+            home: { x: 0, y: 0, scale: 1, color: 'rgba(139,30,30,0.15)' },
+            analisis: { x: -8, y: 12, scale: 1.15, color: 'rgba(27,50,34,0.2)' },
+            personajes: { x: 12, y: -8, scale: 1.25, color: 'rgba(139,30,30,0.25)' },
+            resumen: { x: -4, y: -15, scale: 1.1, color: 'rgba(20,40,30,0.15)' },
+            galeria: { x: 8, y: 8, scale: 1.3, color: 'rgba(50,50,50,0.2)' }
+        };
+
+        function navigateTo(sectionId) {
+            if (sectionId === currentSection) return;
+
+            // 1. Smoothly fade out the active section
+            const activePage = document.getElementById(`page-${currentSection}`);
+            activePage.classList.add('opacity-0', 'translate-y-10');
+            setTimeout(() => {
+                activePage.classList.add('hidden');
+
+                // 2. Load and fade in the target section
+                const targetPage = document.getElementById(`page-${sectionId}`);
+                targetPage.classList.remove('hidden');
+                
+                // Triggers DOM layout calculation for smooth transitions
+                void targetPage.offsetWidth; 
+
+                targetPage.classList.remove('opacity-0', 'translate-y-10');
+            }, 500);
+
+            // Update Navigation Button States
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-gothicRed/10', 'border-gothicRed');
+            });
+
+            // 3. Shift Background Elements dynamically (No Cuts, Pure CSS-Variable Parallax Motion)
+            const coords = bgShiftCoords[sectionId] || bgShiftCoords.home;
+            const mist1 = document.getElementById('mist-1');
+            const mist2 = document.getElementById('mist-2');
+            const silhouettes = document.getElementById('bg-silhouettes');
+
+            mist1.style.transform = `translate(${coords.x}%, ${coords.y}%) scale(${coords.scale})`;
+            mist1.style.backgroundImage = `radial-gradient(ellipse at center, ${coords.color} 0%, transparent 70%)`;
+            
+            mist2.style.transform = `translate(${-coords.x / 2}%, ${-coords.y / 2}%) scale(${coords.scale * 1.05})`;
+            
+            silhouettes.style.transform = `translateX(${coords.x * 2.5}px) scale(${1 + (coords.scale - 1) * 0.5})`;
+
+            currentSection = sectionId;
+        }
+
+        // Smooth Scrolling for sidebar links inside analysis page
+        function scrollToAnalysis(id) {
+            const el = document.getElementById(`analisis-${id}`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        /*
+           Interactive Galvanism Spark Simulation with Direct Click Feedback
+        */
+        function triggerGalvanism() {
+            // Trigger beautiful ambient audio trigger
+            const audio = document.getElementById('gothic-ambient');
+            audio.play();
+            document.getElementById('sound-icon').className = "fa-solid fa-volume-high";
+
+            // Visual Full-screen flash simulation to mimic the spark lighting
+            const flash = document.getElementById('galvanic-flash');
+            const lSvg = document.getElementById('lightning-svg');
+            
+            flash.style.opacity = '0.95';
+            lSvg.classList.remove('hidden');
+
+            setTimeout(() => {
+                flash.style.opacity = '0';
+                setTimeout(() => {
+                    // Navigate to Characters section after the spark
+                    navigateTo('personajes');
+                    lSvg.classList.add('hidden');
+                }, 200);
+            }, 250);
+        }
+
+        /* Toggle individual character peel effects manually on click */
+        function togglePeel(id) {
+            const cardCover = document.getElementById(id);
+            if (cardCover.style.transform === "translateY(-85%)") {
+                cardCover.style.transform = "translateY(0%)";
+            } else {
+                cardCover.style.transform = "translateY(-85%)";
+            }
+        }
+
+        /* 15 BURTON-ESQUE ILLUSTRATED STORY SLIDES DATA
+           Constructed inside SVGs matching structural styling
+        */
+        const summarySlides = [
+            {
+                title: "1. La Obsesión Solitaria",
+                desc: "Víctor Frankenstein, con extremidades larguiruchas y espirales en los ojos, devora viejos tomos de alquimia en su torcida biblioteca iluminada por una vela titilante.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <path d="M15,15 L15,85 L40,85 L35,15 Z"></path>
+                    <line x1="15" y1="35" x2="37" y2="35"></line>
+                    <line x1="15" y1="60" x2="36" y2="60"></line>
+                    <rect x="18" y="18" width="5" height="17"></rect>
+                    <rect x="25" y="20" width="6" height="15"></rect>
+                    <rect x="18" y="40" width="8" height="20"></rect>
+                    <path d="M60,40 L60,85 M55,45 L55,85"></path>
+                    <path d="M55,40 Q45,35 48,25 Q50,20 48,15" stroke-width="1.2"></path>
+                    <circle cx="48" cy="11" r="4"></circle>
+                    <path d="M48,13 Q43,15 45,18" stroke-width="0.7"></path>
+                    <circle cx="47" cy="10" r="0.5" fill="red"></circle>
+                </svg>`
+            },
+            {
+                title: "2. Tormenta de Prometeo",
+                desc: "El cielo gótico se rompe sobre el castillo en ruinas. Un rayo salvaje golpea un pararrayos metálico espiralado, canalizando vida artificial.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <path d="M15,90 L20,40 L35,40 L40,90 Z"></path>
+                    <path d="M20,40 L27,10 L35,40"></path>
+                    <path d="M50,20 Q60,10 75,15 Q85,25 70,35 Q60,35 50,20 Z" stroke-dasharray="2,2"></path>
+                    <path d="M80,5 L65,35 L80,35 L55,65 L70,65 L27,25" stroke="red" stroke-width="1.5"></path>
+                </svg>`
+            },
+            {
+                title: "3. La Chispa Orgánica",
+                desc: "En una tina repleta de engranajes y líquidos humeantes, una mano inmensa de dedos delgados y costuras ásperas se alza hacia el cielo implorando auxilio.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <line x1="15" y1="70" x2="85" y2="70"></line>
+                    <circle cx="25" cy="65" r="2"></circle>
+                    <circle cx="45" cy="60" r="1.5"></circle>
+                    <path d="M50,85 L50,40" stroke-width="3"></path>
+                    <path d="M46,75 L54,73 M46,60 L54,58 M47,48 L53,46" stroke="red" stroke-width="1"></path>
+                    <path d="M50,40 L40,20 M50,40 L45,15 M50,40 L53,15 M50,40 L60,20 M50,40 L65,28" stroke-width="1.5"></path>
+                </svg>`
+            },
+            {
+                title: "4. El Gran Abandono",
+                desc: "Víctor Frankenstein corre despavorido cubriéndose la boca, mientras la silueta colosal y melancólica del Monstruo le contempla desde la penumbra con ojos tristes.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <path d="M15,90 Q30,30 40,20 Q50,15 55,30 Q60,40 50,90 Z" fill="#5c4a3c" stroke="none"></path>
+                    <circle cx="48" cy="32" r="1" fill="red"></circle>
+                    <circle cx="80" cy="50" r="4"></circle>
+                    <path d="M80,54 Q75,65 82,75 L80,90 M82,75 L88,90" stroke-width="1.2"></path>
+                    <path d="M80,58 L90,52 M80,58 L92,62" stroke-width="1"></path>
+                </svg>`
+            },
+            {
+                title: "5. Huida al Bosque Invernal",
+                desc: "La criatura camina descalza entre pinos retorcidos y espiralados, la nieve cae como pequeños espantos blancos sobre su piel remendada.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <path d="M20,90 L20,40 Q10,25 25,15 Q30,25 20,45" stroke-width="1.5"></path>
+                    <path d="M80,90 L75,50 Q85,30 75,20 Q70,35 80,55" stroke-width="1.5"></path>
+                    <path d="M45,85 L45,50 Q40,40 48,35 Q55,42 52,50 L52,85" stroke-width="2.5"></path>
+                </svg>`
+            },
+            {
+                title: "6. El Refugio Secreto",
+                desc: "Desde un rincón de paja adyacente a una modesta cabaña, la Criatura observa con un ojo gigantesco a una humilde familia que comparte pan bajo un farol caliente.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <line x1="45" y1="15" x2="45" y2="85" stroke-width="1.5"></line>
+                    <ellipse cx="28" cy="40" rx="10" ry="14"></ellipse>
+                    <circle cx="28" cy="40" r="3" fill="red"></circle>
+                    <path d="M55,75 L85,75 L80,65 L60,65 Z"></path>
+                    <circle cx="65" cy="55" r="3"></circle>
+                    <circle cx="75" cy="55" r="3"></circle>
+                </svg>`
+            },
+            {
+                title: "7. La Música del Ciego",
+                desc: "El anciano De Lacey toca un violín torcido cuyas notas flotan en el aire como hilos de plata, arrullando el corazón sufriente del Monstruo.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <circle cx="35" cy="45" r="6"></circle>
+                    <path d="M38,50 L52,55 L50,60 L36,55 Z" stroke-width="1.2"></path>
+                    <line x1="33" y1="62" x2="55" y2="48" stroke-width="0.8"></line>
+                    <path d="M55,45 Q70,30 65,15" stroke-width="1" stroke-dasharray="2,2"></path>
+                </svg>`
+            },
+            {
+                title: "8. El Fuego de la Ira",
+                desc: "Rechazado a golpes por la familia horrorizada, el monstruo quema la cabaña. Las llamas se elevan formando espirales negras de humo contra el firmamento.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <polygon points="20,85 55,85 55,60 20,60"></polygon>
+                    <polygon points="15,60 37,35 60,60"></polygon>
+                    <path d="M35,60 Q20,30 45,15 Q70,30 45,60" stroke="red" stroke-width="1.5"></path>
+                </svg>`
+            },
+            {
+                title: "9. Pacto en la Cima del Mundo",
+                desc: "Frente a un glaciar escarpado de picos afilados, Víctor y el Monstruo se confrontan. La Criatura exige compasión: demanda una compañera.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <path d="M10,90 L25,40 L40,90 L55,30 L70,90 C85,50 90,90 90,90" stroke-width="1.5"></path>
+                    <path d="M25,90 L25,65 Q30,55 25,50" stroke-width="2.5"></path>
+                    <path d="M75,90 L75,80 Q73,78 75,75" stroke-width="1.2"></path>
+                </svg>`
+            },
+            {
+                title: "10. Creando a la Novia",
+                desc: "En un laboratorio marino oscuro en las islas Orcadas, una mesa de piedra sostiene una figura femenina unida con nudos e hilos gruesos.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <rect x="20" y="65" width="60" height="15"></rect>
+                    <path d="M25,60 C35,60 45,55 55,60 C65,65 75,60 78,60" stroke-width="2"></path>
+                    <path d="M28,55 L28,65 M40,54 L40,62" stroke="red" stroke-width="1"></path>
+                    <path d="M50,15 Q45,35 50,55" stroke-dasharray="3,3"></path>
+                </svg>`
+            },
+            {
+                title: "11. El Arrepentimiento Divino",
+                desc: "Aterrado de dar vida a otra raza proscrita, Víctor destruye el cuerpo de la Novia bajo la mirada horrorizada de la Criatura, quien observa desde una ventana agrietada.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <path d="M20,80 L35,78 M45,82 L55,80" stroke-width="2" stroke="red"></path>
+                    <circle cx="35" cy="45" r="5"></circle>
+                    <path d="M35,50 L35,75 M35,55 L20,50" stroke-width="1.2"></path>
+                    <rect x="70" y="25" width="20" height="35"></rect>
+                </svg>`
+            },
+            {
+                title: "12. La Sentencia Nupcial",
+                desc: "La criatura jura venganza eterna, dejando una promesa lapidaria grabada con sangre en la madera húmeda: 'Estaré contigo en tu noche de bodas'.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <path d="M20,30 C30,25 40,35 50,30" stroke="red" stroke-width="2"></path>
+                    <path d="M20,45 C35,40 50,50 70,45" stroke="red" stroke-width="1.5"></path>
+                    <path d="M20,60 C40,55 60,65 80,60" stroke="red" stroke-width="2.5"></path>
+                </svg>`
+            },
+            {
+                title: "13. Noche de Bodas Fúnebre",
+                desc: "Elizabeth descansa exánime sobre una cama con doseles asimétricos, de tez blanca como la tiza y cabellos oscuros esparcidos como raíces trágicas.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <line x1="15" y1="20" x2="15" y2="85" stroke-width="2"></line>
+                    <line x1="85" y1="20" x2="85" y2="85" stroke-width="2"></line>
+                    <line x1="15" y1="70" x2="85" y2="70" stroke-width="1.5"></line>
+                    <circle cx="45" cy="62" r="5"></circle>
+                    <path d="M48,65 Q55,75 52,90" stroke="red" stroke-width="1.5"></path>
+                </svg>`
+            },
+            {
+                title: "14. La Caza Polar Infinita",
+                desc: "Víctor Frankenstein persigue incansablemente la silueta lejana de su creación a través de los témpanos infinitos del Polo Norte, consumiéndose bajo auroras boreales tristes.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <path d="M15,20 Q50,5 85,20 M15,35 Q50,20 85,35" stroke-dasharray="2,2"></path>
+                    <rect x="25" y="75" width="20" height="8"></rect>
+                    <circle cx="35" cy="70" r="3"></circle>
+                    <path d="M75,75 L75,55" stroke-width="2.5"></path>
+                </svg>`
+            },
+            {
+                title: "15. La Pira Fúnebre",
+                desc: "Muerto Víctor, el Monstruo carga su cuerpo sin vida hacia la inmensidad del hielo polar para encender una pira final y fundirse juntos en el olvido eterno.",
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-inkBlack fill-none stroke-[1.2]">
+                    <rect x="10" y="10" width="80" height="80" class="burton-stroke" stroke-width="0.5"></rect>
+                    <path d="M45,85 L45,50 Q48,45 53,50 L53,85" stroke-width="3"></path>
+                    <path d="M35,62 L60,62" stroke-width="1.5" stroke="red"></path>
+                    <circle cx="35" cy="60" r="2.5"></circle>
+                    <path d="M50,45 Q40,25 50,15 Q60,25 50,45" stroke-dasharray="1,2"></path>
+                </svg>`
+            }
+        ];
+
+        // Renders the 15 illustrated slides inside the carousel
+        function loadSlides() {
+            const container = document.getElementById('slide-viewer');
+            container.innerHTML = summarySlides.map((slide, index) => `
+                <div class="w-full h-full flex-shrink-0 grid grid-cols-1 md:grid-cols-12 gap-6 items-center p-2">
+                    <!-- Image container (Custom SVG) -->
+                    <div class="md:col-span-6 h-64 md:h-full flex items-center justify-center bg-[#d7c4a3]/20 rounded-lg aged-border p-4">
+                        ${slide.svg}
+                    </div>
+                    <!-- Narrative Description -->
+                    <div class="md:col-span-6 flex flex-col justify-center h-full">
+                        <span class="font-typewriter text-xs text-gothicRed tracking-widest mb-1 block font-bold">CRÓNICA ILUSTRADA</span>
+                        <h4 class="font-gothic text-lg md:text-xl text-inkBlack mb-3 leading-tight font-bold">${slide.title}</h4>
+                        <p class="font-serifClassic text-sm md:text-base text-inkBlack leading-relaxed text-justify">
+                            ${slide.desc}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+            updateSlideView();
+        }
+
+        function updateSlideView() {
+            const viewer = document.getElementById('slide-viewer');
+            viewer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            document.getElementById('slide-count').innerText = `${currentSlideIndex + 1} / 15`;
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < 14) {
+                currentSlideIndex++;
+            } else {
+                currentSlideIndex = 0; // Return to first
+            }
+            updateSlideView();
+        }
+
+        // Swiping alternatives / key alternatives for sliding
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+            } else {
+                currentSlideIndex = 14; // Return to last
+            }
+            updateSlideView();
+        }
+
+        // Simple audio toggle control
+        function toggleAudio() {
+            const audio = document.getElementById('gothic-ambient');
+            const icon = document.getElementById('sound-icon');
+            if (audio.paused) {
+                audio.play();
+                icon.className = "fa-solid fa-volume-high";
+            } else {
+                audio.pause();
+                icon.className = "fa-solid fa-volume-xmark";
+            }
+        }
+
+        // Initialize things on window load
+        window.onload = function() {
+            loadSlides();
+        };
+    </script>
+</body>
+</html>
